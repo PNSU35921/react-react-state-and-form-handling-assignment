@@ -120,7 +120,28 @@ input::placeholder {
 }
 
 .input-container {
-  margin-bottom: 10px;
+  margin-bottom: 40px;
+}
+
+/* wraps an input so its error message can sit on the input's border */
+.input-field {
+  position: relative;
+  display: inline-flex;
+}
+
+.error-message {
+  position: absolute;
+  /* measured from the top so inputs and the taller textarea match */
+  top: -7px;
+  left: 50px; /* 20px input margin + 30px border radius */
+  transform: translateY(-100%);
+  padding: 0 10px;
+  background-color: var(--highlight-color);
+  color: red;
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 label {
