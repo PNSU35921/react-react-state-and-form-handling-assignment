@@ -1,39 +1,31 @@
 import { useState } from "react";
 
-const initialForm = {
-  name: "",
-  image: "",
-  price: "",
-  description: "",
-  email: "",
-};
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validate(form) {
+function validate({ name, image, price, description, email }) {
   const errors = {};
 
-  if (form.name.trim() === "") {
+  if (name.trim() === "") {
     errors.name = "Name is required.";
   }
 
-  if (form.image.trim() === "") {
+  if (image.trim() === "") {
     errors.image = "Image is required.";
   }
 
-  if (form.price === "") {
+  if (price === "") {
     errors.price = "Price is required.";
-  } else if (Number(form.price) < 0) {
+  } else if (Number(price) < 0) {
     errors.price = "Price cannot be less than 0.";
   }
 
-  if (form.description.trim() === "") {
+  if (description.trim() === "") {
     errors.description = "Description is required.";
   }
 
-  if (form.email.trim() === "") {
+  if (email.trim() === "") {
     errors.email = "Email is required";
-  } else if (!EMAIL_PATTERN.test(form.email.trim())) {
+  } else if (!EMAIL_PATTERN.test(email.trim())) {
     errors.email = "Invalid email format.";
   }
 
@@ -41,18 +33,23 @@ function validate(form) {
 }
 
 function ProductForm() {
-  const [form, setForm] = useState(initialForm);
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [email, setEmail] = useState("");
   const [errors, setErrors] = useState({});
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const validationErrors = validate(form);
+    const validationErrors = validate({
+      name,
+      image,
+      price,
+      description,
+      email,
+    });
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -60,11 +57,11 @@ function ProductForm() {
     }
 
     const product = {
-      name: form.name,
-      price: Number(form.price),
-      image: form.image,
-      description: form.description,
-      email: form.email,
+      name: name,
+      price: Number(price),
+      image: image,
+      description: description,
+      email: email,
     };
 
     alert(JSON.stringify(product, null, 2));
@@ -85,8 +82,8 @@ function ProductForm() {
               name="name"
               type="text"
               placeholder="Enter name here"
-              value={form.name}
-              onChange={handleChange}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
             />
             {errorText("name")}
           </span>
@@ -101,8 +98,8 @@ function ProductForm() {
               name="image"
               type="text"
               placeholder="Enter image url here"
-              value={form.image}
-              onChange={handleChange}
+              value={image}
+              onChange={(event) => setImage(event.target.value)}
             />
             {errorText("image")}
           </span>
@@ -117,8 +114,8 @@ function ProductForm() {
               name="price"
               type="number"
               placeholder="Enter price here"
-              value={form.price}
-              onChange={handleChange}
+              value={price}
+              onChange={(event) => setPrice(event.target.value)}
             />
             {errorText("price")}
           </span>
@@ -133,8 +130,8 @@ function ProductForm() {
               name="description"
               type="text"
               placeholder="Enter description here"
-              value={form.description}
-              onChange={handleChange}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
               rows={4}
               cols={30}
             />
@@ -151,8 +148,8 @@ function ProductForm() {
               name="email"
               type="email"
               placeholder="Enter your email here"
-              value={form.email}
-              onChange={handleChange}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
             />
             {errorText("email")}
           </span>
